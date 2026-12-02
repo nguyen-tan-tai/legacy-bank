@@ -14,12 +14,12 @@ public class UriBuilder {
         if (baseUrl == null || baseUrl.trim().isEmpty()) {
             throw new IllegalArgumentException("Base URL cannot be null or empty");
         }
-        
+
         String trimmedUrl = baseUrl.trim();
         if (!trimmedUrl.startsWith("http://") && !trimmedUrl.startsWith("https://")) {
             throw new IllegalArgumentException("URL must use http:// or https:// scheme");
         }
-        
+
         this.baseUrl = trimmedUrl;
         this.queryParams = new LinkedHashMap<>();
     }
@@ -72,5 +72,9 @@ public class UriBuilder {
     @Override
     public String toString() {
         return build().toString();
+    }
+
+    public static UriBuilder of(String baseUrl) {
+        return new UriBuilder(baseUrl);
     }
 }

@@ -1,8 +1,11 @@
 package com.example.service;
 
+import java.net.URI;
+import java.net.http.HttpRequest;
+
 import com.example.ext.http.ApiClient;
-import com.example.ext.http.ApiGetRequest;
 import com.example.ext.http.ApiResponse;
+import com.example.ext.http.UriBuilder;
 import com.example.models.Member;
 
 import jakarta.enterprise.context.Dependent;
@@ -19,9 +22,10 @@ public class MemberService {
     }
 
     public Member getMemberInfo(Long userId) {
-        ApiGetRequest request = ApiGetRequest.of("http://example.com");
+        URI uri = UriBuilder.of("http://example.com").build();
         try {
-            ApiResponse<MemberResponse> response = apiClient.request(request, MemberResponse.class);
+            HttpRequest request = HttpRequest.newBuilder(uri).GET().build();
+            ApiResponse response = apiClient.request(request);
             Member m = new Member();
             m.setId(1L);
             m.setName(response.getBody());
